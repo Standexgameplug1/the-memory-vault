@@ -1,0 +1,35 @@
+﻿# Dependencies
+node_modules/
+
+# Production build
+dist/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and local files
+*.local
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/
+
+# Local backups and previous versions
+*.backup
+*.before-*
+*.before-fix
+*.before-restore
+
+# Old patch packages
+mv-*-patch/
+
+# Unused duplicate files at project root
+/App.tsx
+/styles.css
+
+src/styles/memory-vault.css

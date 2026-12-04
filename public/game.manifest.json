@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "gameId": "thememoryvault",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "name": "The Memory Vault",
+      "description": "A multi-stage vault game with selectable difficulty, target multipliers, player cash-out decisions and Chain-verified randomness."
+    }
+  },
+  "presentation": {
+    "mode": "full-iframe",
+    "hostPanels": {
+      "openSession": false,
+      "history": false,
+      "status": false
+    }
+  },
+  "capabilities": {
+    "openSession": true,
+    "submitAction": true,
+    "forfeitExpiredSession": true,
+    "cancelStuckRandomness": false,
+    "resize": true
+  },
+  "assets": {
+    "iconUrl": "vault-icon.webp"
+  }
+}

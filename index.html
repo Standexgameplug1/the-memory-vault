@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" class="theme-dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>The Memory Vault</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+
+  <style id="mv-intro-styles">
+#mv-intro-screen{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;background:#030201;color:#f8edcf;font-family:Arial,sans-serif;perspective:1400px;opacity:1;visibility:visible}
+#mv-intro-screen.mv-intro-leaving{pointer-events:none}
+#mv-intro-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.22) contrast(1.2) saturate(.72);transform:scale(1.18);animation:mvVaultRise 5.8s cubic-bezier(.2,.7,.2,1) forwards}
+#mv-intro-screen:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 48%,rgba(255,190,75,.05),transparent 45%),linear-gradient(90deg,rgba(0,0,0,.76),rgba(0,0,0,.08) 50%,rgba(0,0,0,.76)),linear-gradient(0deg,rgba(0,0,0,.82),transparent 48%,rgba(0,0,0,.36));pointer-events:none}
+#mv-intro-screen:after{content:"";position:absolute;z-index:2;inset:-30%;width:35%;background:linear-gradient(90deg,transparent,rgba(255,220,145,.22),rgba(255,244,205,.48),rgba(255,205,110,.18),transparent);filter:blur(18px);transform:translateX(-220%) skewX(-18deg);animation:mvGoldSweep 4.8s 1s ease-in-out infinite;pointer-events:none}
+#mv-intro-content{position:relative;z-index:3;width:min(920px,90vw);padding:38px 22px;text-align:center;animation:mvWordsArrive 1.5s 1.1s both}
+#mv-intro-kicker{margin:0 0 18px;color:#e7c47a;font-size:11px;font-weight:800;letter-spacing:.48em;text-transform:uppercase;opacity:0;animation:mvFadeUp 1s 1.2s forwards}
+#mv-intro-title{margin:0;color:#fff4dc;font-family:Georgia,serif;font-size:clamp(38px,7.4vw,86px);font-weight:700;line-height:1.02;letter-spacing:.045em;text-shadow:0 5px 38px #000,0 0 32px rgba(242,190,91,.34);opacity:0;animation:mvTitleReveal 1.6s 1.8s forwards}
+#mv-intro-rule{width:130px;height:1px;margin:24px auto;background:linear-gradient(90deg,transparent,#f0ca78,transparent);box-shadow:0 0 18px #dca84e;transform:scaleX(0);animation:mvRuleOpen 1s 2.8s forwards}
+#mv-intro-copy{max-width:680px;margin:0 auto;color:#f1e5ca;font-family:Georgia,serif;font-size:clamp(16px,2vw,22px);line-height:1.65;text-shadow:0 2px 16px #000;opacity:0;animation:mvFadeUp 1.1s 3s forwards}
+#mv-intro-challenge{margin:24px 0 28px;color:#f0ce84;font-size:clamp(11px,1.5vw,14px);font-weight:900;letter-spacing:.34em;text-transform:uppercase;opacity:0;animation:mvFadeUp 1s 3.7s forwards}
+#mv-intro-enter{min-width:235px;padding:17px 30px;border:1px solid #f4d58e;border-radius:2px;background:linear-gradient(180deg,#f5d99b,#b77b25);color:#160f05;font-size:12px;font-weight:900;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 34px rgba(224,171,77,.38),inset 0 1px rgba(255,255,255,.7);opacity:0;animation:mvFadeUp 1s 4.3s forwards;transition:box-shadow .25s,filter .25s}
+#mv-intro-enter:hover{box-shadow:0 0 52px rgba(255,207,115,.7);filter:brightness(1.12)}
+#mv-intro-hint{margin:16px 0 0;color:rgba(239,224,193,.68);font-size:9px;letter-spacing:.22em;text-transform:uppercase;opacity:0;animation:mvFadeUp .8s 4.8s forwards}
+#mv-intro-screen.mv-intro-leaving #mv-intro-image{transform-origin:78% 50%;animation:mvDoorSwing 1.25s cubic-bezier(.6,0,.25,1) forwards}
+#mv-intro-screen.mv-intro-leaving #mv-intro-content{animation:mvFadeOut .35s forwards}
+#mv-intro-flash{position:absolute;inset:0;z-index:5;background:#f6d38d;opacity:0;pointer-events:none}
+#mv-intro-screen.mv-intro-leaving #mv-intro-flash{animation:mvGoldFlash .95s .45s ease-out forwards}
+@keyframes mvVaultRise{0%{transform:scale(1.18);filter:brightness(.12) contrast(1.25) saturate(.65)}35%{filter:brightness(.7) contrast(1.18) saturate(.82)}100%{transform:scale(1.04);filter:brightness(.72) contrast(1.12) saturate(.9)}}
+@keyframes mvGoldSweep{0%,15%{transform:translateX(-220%) skewX(-18deg)}65%,100%{transform:translateX(470%) skewX(-18deg)}}
+@keyframes mvWordsArrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mvFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mvTitleReveal{0%{opacity:0;letter-spacing:.22em;filter:blur(8px)}100%{opacity:1;letter-spacing:.045em;filter:blur(0)}}
+@keyframes mvRuleOpen{to{transform:scaleX(1)}}
+@keyframes mvDoorSwing{0%{transform:scale(1.04) rotateY(0deg);filter:brightness(.72)}100%{transform:scale(1.12) rotateY(-48deg) translateX(9%);filter:brightness(1.35)}}
+@keyframes mvFadeOut{to{opacity:0;transform:scale(.98)}}
+@keyframes mvGoldFlash{0%{opacity:0}35%{opacity:.95}100%{opacity:0}}
+@media(max-width:600px){#mv-intro-image{object-position:52% center}#mv-intro-content{padding:24px 16px}#mv-intro-kicker{letter-spacing:.28em}#mv-intro-challenge{letter-spacing:.2em}}
+@media(prefers-reduced-motion:reduce){#mv-intro-image,#mv-intro-content,#mv-intro-kicker,#mv-intro-title,#mv-intro-rule,#mv-intro-copy,#mv-intro-challenge,#mv-intro-enter,#mv-intro-hint,#mv-intro-screen:after{animation:none!important;opacity:1!important;transform:none!important}}
+</style>
+<section id="mv-intro-screen" aria-label="The Memory Vault cinematic introduction">
+  <img id="mv-intro-image" src="/vault-intro.webp" alt="The sealed Memory Vault" />
+  <div id="mv-intro-content">
+    <p id="mv-intro-kicker">THE FORBIDDEN PROTOCOL</p>
+    <h1 id="mv-intro-title">THE MEMORY VAULT</h1>
+    <div id="mv-intro-rule"></div>
+    <p id="mv-intro-copy">Six sealed vaults. One path to fortune.<br>Trust your memory. Choose your door. Every decision takes you closer to escape â€” or deeper into the risk.</p>
+    <p id="mv-intro-challenge">REMEMBER. RISK. ESCAPE.</p>
+    <button id="mv-intro-enter" type="button">UNSEAL THE VAULT</button>
+    <p id="mv-intro-hint">Your next choice changes everything</p>
+  </div>
+  <div id="mv-intro-flash"></div>
+</section>
+<script>
+(() => {
+  const intro = document.getElementById('mv-intro-screen');
+  const enter = document.getElementById('mv-intro-enter');
+  if (!intro || !enter) return;
+  const dismiss = () => {
+    if (intro.classList.contains('mv-intro-leaving')) return;
+    intro.classList.add('mv-intro-leaving');
+    window.setTimeout(() => intro.remove(), 1500);
+  };
+
+  // Always show the cinematic intro whenever the game page is launched.
+  // Do not store a "seen" flag: every fresh launch starts with this intro.
+  enter.addEventListener('click', dismiss);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && intro.isConnected) dismiss();
+  });
+})();
+</script>
+</body>
+</html>
