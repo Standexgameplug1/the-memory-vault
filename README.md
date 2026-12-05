@@ -10,7 +10,7 @@ The Memory Vault is a multi-stage casino game for the Chain.wtf Casino SDK. Play
   - **Normal:** 2 safe outcomes in 6 for the first two stages, then 1 in 6.
   - **Hard:** 1 safe outcome in 6 at each stage.
   - **Nightmare:** 1 safe outcome in 8 at each stage.
-- Target options are 2×, 5×, 10×, 20× and 50×. The selected target determines the number of safe stages needed to reach that payout for the chosen difficulty.
+- Target options are 2Ã—, 5Ã—, 10Ã—, 20Ã— and 50Ã—. The selected target determines the number of safe stages needed to reach that payout for the chosen difficulty.
 - There is no cash-out at the opening decision. After the first safe vault, the player can cash out at the displayed current multiplier or continue.
 - Cash-out values are derived from the cumulative probability of reaching that stage and capped so every cash-out point has a theoretical return no greater than 95% before platform fees. The graph compiler remains the authority for the deployed RTP and maximum payout.
 - A failed vault pays zero. Reaching the selected target settles at the selected target multiplier.
@@ -39,14 +39,14 @@ Open the simulator URL printed by `npm run simulator`. Keep both terminals open 
 
 ## Project structure
 
-- `title.ts` — Chain Graph Engine state machine and all 20 difficulty/target configurations.
-- `game-config.ts` — shared configuration definitions and cash-out mathematics.
-- `deployment.ts` — Graph Engine deployment declaration.
-- `src/App.tsx` — Chain guest frontend, settings, session actions and results.
-- `src/styles/memory-vault.css` — responsive black-and-gold game interface.
-- `src/assets/vault-door.webp` — compact vault-door artwork used by the six selection cards.
-- `public/game.manifest.json` — Chain game manifest.
-- `src/lib/memory-vault-graph.test.ts` — graph compilation and payout-bound checks.
+- `title.ts` â€” Chain Graph Engine state machine and all 20 difficulty/target configurations.
+- `game-config.ts` â€” shared configuration definitions and cash-out mathematics.
+- `deployment.ts` â€” Graph Engine deployment declaration.
+- `src/App.tsx` â€” Chain guest frontend, settings, session actions and results.
+- `src/styles.css` â€” responsive black-and-gold game interface.
+- `src/assets/vault-door.webp` â€” compact vault-door artwork used by the six selection cards.
+- `public/game.manifest.json` â€” Chain game manifest.
+- `src/lib/memory-vault-graph.test.ts` â€” graph compilation and payout-bound checks.
 
 ## Fairness and review notes
 
