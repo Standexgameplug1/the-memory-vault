@@ -321,12 +321,21 @@ function App() {
     }
   };
 
+  // Correct Chain graph action index:
+  // Level 1: vault choices occupy indexes 0–5.
+  // Later levels: cash-out is index 0; vault choices occupy indexes 1–6.
   const chooseBox = async (box: number) => {
     if (!hostApi || !activeSession || busy) return;
 
     if (activeSession.phaseName !== 'WAITING_PLAYER_ACTION') {
       return;
     }
+
+    if (!BOXES.includes(box as (typeof BOXES)[number])) {
+      return;
+    }
+
+    const actionIndex = box - 1 + (level > 1 ? 1 : 0);
 
     setError('');
     setResult(null);
@@ -340,7 +349,7 @@ function App() {
         sessionId: activeSession.sessionId,
         actionData: encodeAbiParameters(
           [{ type: 'uint256' }],
-          [BigInt(box)],
+          [BigInt(actionIndex)],
         ),
       });
     } catch (err) {
